@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aurum Luxe Jewellery</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+scroll-behavior:smooth;
+}
+
+body{
+background:#060606;
+font-family:'Poppins',sans-serif;
+color:white;
+overflow-x:hidden;
+}
+
+/* NAVBAR */
+
+nav{
+position:fixed;
+top:0;
+width:100%;
+padding:22px 8%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+background:rgba(0,0,0,0.75);
+backdrop-filter:blur(12px);
+z-index:1000;
+border-bottom:1px solid rgba(255,255,255,0.08);
+}
+
+.logo{
+font-size:36px;
+font-family:'Cinzel',serif;
+font-weight:700;
+color:#d4af37;
+letter-spacing:3px;
+}
+
+nav ul{
+display:flex;
+gap:35px;
+list-style:none;
+}
+
+nav ul li a{
+text-decoration:none;
+color:white;
+font-weight:500;
+transition:0.3s;
+}
+
+nav ul li a:hover{
+color:#d4af37;
+}
+
+/* HERO */
+
+.hero{
+height:100vh;
+background:
+linear-gradient(rgba(0,0,0,0.75),rgba(0,0,0,0.75)),
+url('https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?q=80&w=1600&auto=format&fit=crop');
+background-size:cover;
+background-position:center;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:20px;
+}
+
+.hero-content{
+max-width:900px;
+animation:fadeUp 1s ease;
+}
+
+.hero-tag{
+display:inline-block;
+padding:10px 20px;
+border:1px solid rgba(212,175,55,0.4);
+border-radius:40px;
+color:#d4af37;
+margin-bottom:25px;
+font-size:14px;
+letter-spacing:2px;
+}
+
+.hero-content h1{
+font-size:90px;
+line-height:1.05;
+font-family:'Cinzel',serif;
+margin-bottom:25px;
+}
+
+.hero-content h1 span{
+color:#d4af37;
+}
+
+.hero-content p{
+font-size:18px;
+line-height:2;
+color:#ddd;
+max-width:750px;
+margin:auto;
+margin-bottom:40px;
+}
+
+.hero-buttons{
+display:flex;
+justify-content:center;
+gap:20px;
+flex-wrap:wrap;
+}
+
+.btn{
+padding:16px 36px;
+border:none;
+border-radius:50px;
+font-size:16px;
+font-weight:700;
+cursor:pointer;
+transition:0.4s;
+}
+
+.gold-btn{
+background:#d4af37;
+color:black;
+}
+
+.gold-btn:hover{
+transform:translateY(-5px);
+box-shadow:0 0 30px rgba(212,175,55,0.4);
+}
+
+.outline-btn{
+background:transparent;
+border:2px solid white;
+color:white;
+}
+
+.outline-btn:hover{
+background:white;
+color:black;
+}
+
+/* FEATURES */
+
+.features{
+width:90%;
+margin:auto;
+margin-top:-70px;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:25px;
+position:relative;
+z-index:10;
+}
+
+.feature-box{
+background:rgba(255,255,255,0.05);
+backdrop-filter:blur(10px);
+padding:35px;
+border-radius:30px;
+border:1px solid rgba(255,255,255,0.08);
+transition:0.4s;
+}
+
+.feature-box:hover{
+transform:translateY(-8px);
+border-color:#d4af37;
+}
+
+.feature-box h3{
+font-size:28px;
+margin-bottom:15px;
+color:#d4af37;
+}
+
+.feature-box p{
+color:#bbb;
+line-height:1.8;
+}
+
+/* TITLES */
+
+.section-title{
+text-align:center;
+margin-top:120px;
+font-size:58px;
+font-family:'Cinzel',serif;
+color:#d4af37;
+}
+
+.section-sub{
+text-align:center;
+color:#999;
+margin-top:12px;
+margin-bottom:70px;
+}
+
+/* PRODUCTS */
+
+.products{
+width:90%;
+margin:auto;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+gap:35px;
+}
+
+.product-card{
+background:#111;
+border-radius:35px;
+overflow:hidden;
+transition:0.5s;
+border:1px solid rgba(255,255,255,0.06);
+}
+
+.product-card:hover{
+transform:translateY(-10px);
+box-shadow:0 0 40px rgba(212,175,55,0.2);
+}
+
+.product-image{
+position:relative;
+overflow:hidden;
+}
+
+.product-image img{
+width:100%;
+height:400px;
+object-fit:cover;
+transition:0.5s;
+}
+
+.product-card:hover img{
+transform:scale(1.08);
+}
+
+.sale-tag{
+position:absolute;
+top:20px;
+left:20px;
+background:#d4af37;
+color:black;
+padding:10px 18px;
+border-radius:30px;
+font-weight:700;
+font-size:14px;
+}
+
+.product-content{
+padding:30px;
+}
+
+.product-content h3{
+font-size:34px;
+margin-bottom:15px;
+}
+
+.price{
+display:flex;
+align-items:center;
+gap:15px;
+margin-bottom:25px;
+}
+
+.new-price{
+font-size:36px;
+font-weight:800;
+color:#d4af37;
+}
+
+.old-price{
+text-decoration:line-through;
+color:#777;
+}
+
+.buy-btn{
+width:100%;
+padding:16px;
+border:none;
+border-radius:40px;
+background:#d4af37;
+color:black;
+font-weight:700;
+font-size:16px;
+cursor:pointer;
+transition:0.4s;
+}
+
+.buy-btn:hover{
+transform:scale(1.03);
+}
+
+/* ABOUT */
+
+.about{
+width:90%;
+margin:130px auto;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+gap:60px;
+align-items:center;
+}
+
+.about img{
+width:100%;
+border-radius:35px;
+}
+
+.about-text h2{
+font-size:65px;
+font-family:'Cinzel',serif;
+margin-bottom:25px;
+line-height:1.2;
+}
+
+.about-text h2 span{
+color:#d4af37;
+}
+
+.about-text p{
+color:#bbb;
+line-height:2;
+margin-bottom:35px;
+}
+
+.stats{
+display:flex;
+gap:25px;
+flex-wrap:wrap;
+}
+
+.stat{
+flex:1;
+min-width:170px;
+background:#111;
+padding:30px;
+border-radius:25px;
+text-align:center;
+border:1px solid rgba(255,255,255,0.06);
+}
+
+.stat h3{
+font-size:40px;
+color:#d4af37;
+margin-bottom:10px;
+}
+
+/* TESTIMONIALS */
+
+.testimonials{
+width:90%;
+margin:auto;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:30px;
+margin-bottom:100px;
+}
+
+.review{
+background:#111;
+padding:35px;
+border-radius:30px;
+border:1px solid rgba(255,255,255,0.06);
+}
+
+.review h3{
+color:#d4af37;
+margin-bottom:15px;
+font-size:24px;
+}
+
+.review p{
+color:#bbb;
+line-height:1.9;
+}
+
+/* CTA */
+
+.cta{
+width:90%;
+margin:auto;
+padding:90px 40px;
+border-radius:40px;
+background:linear-gradient(135deg,#d4af37,#f5deb3);
+text-align:center;
+color:black;
+}
+
+.cta h2{
+font-size:65px;
+font-family:'Cinzel',serif;
+margin-bottom:20px;
+}
+
+.cta p{
+max-width:750px;
+margin:auto;
+line-height:2;
+margin-bottom:35px;
+}
+
+/* FOOTER */
+
+footer{
+margin-top:100px;
+padding:60px 20px;
+text-align:center;
+border-top:1px solid rgba(255,255,255,0.08);
+}
+
+footer h2{
+font-size:38px;
+font-family:'Cinzel',serif;
+color:#d4af37;
+margin-bottom:15px;
+}
+
+footer p{
+color:#888;
+margin:10px 0;
+}
+
+/* WHATSAPP */
+
+.whatsapp{
+position:fixed;
+right:20px;
+bottom:20px;
+width:65px;
+height:65px;
+background:#25D366;
+border-radius:50%;
+display:flex;
+justify-content:center;
+align-items:center;
+font-size:32px;
+text-decoration:none;
+color:white;
+box-shadow:0 0 20px rgba(0,0,0,0.3);
+z-index:999;
+}
+
+/* ANIMATION */
+
+@keyframes fadeUp{
+
+from{
+opacity:0;
+transform:translateY(40px);
+}
+
+to{
+opacity:1;
+transform:translateY(0);
+}
+
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+nav ul{
+display:none;
+}
+
+.hero-content h1{
+font-size:52px;
+}
+
+.section-title{
+font-size:40px;
+}
+
+.about-text h2{
+font-size:45px;
+}
+
+.cta h2{
+font-size:42px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAV -->
+
+<nav>
+
+<div class="logo">AURUM LUXE</div>
+
+<ul>
+<li><a href="#">Home</a></li>
+<li><a href="#">Collection</a></li>
+<li><a href="#">About</a></li>
+<li><a href="#">Contact</a></li>
+</ul>
+
+</nav>
+
+<!-- HERO -->
+
+<section class="hero">
+
+<div class="hero-content">
+
+<div class="hero-tag">
+PREMIUM DIAMOND COLLECTION
+</div>
+
+<h1>Luxury Jewellery <span>Redefined</span></h1>
+
+<p>
+Discover handcrafted gold and diamond jewellery
+designed with timeless elegance for weddings,
+luxury fashion and premium lifestyles.
+</p>
+
+<div class="hero-buttons">
+
+<button class="btn gold-btn">
+Explore Collection
+</button>
+
+<button class="btn outline-btn">
+View Offers
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- FEATURES -->
+
+<section class="features">
+
+<div class="feature-box">
+<h3>Certified Jewellery</h3>
+<p>
+Hallmarked gold and premium certified diamonds with luxury finishing.
+</p>
+</div>
+
+<div class="feature-box">
+<h3>Luxury Packaging</h3>
+<p>
+Elegant premium packaging perfect for gifting and bridal collections.
+</p>
+</div>
+
+<div class="feature-box">
+<h3>Exclusive Offers</h3>
+<p>
+Luxury festive collections with premium discounts and deals.
+</p>
+</div>
+
+</section>
+
+<!-- PRODUCTS -->
+
+<h2 class="section-title">Featured Collection</h2>
+
+<p class="section-sub">
+Luxury Jewellery Crafted For Elegance
+</p>
+
+<section class="products">
+
+<div class="product-card">
+
+<div class="product-image">
+
+<img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?q=80&w=1200&auto=format&fit=crop">
+
+<div class="sale-tag">
+50% OFF
+</div>
+
+</div>
+
+<div class="product-content">
+
+<h3>Diamond Ring</h3>
+
+<div class="price">
+
+<div class="new-price">₹1,24,999</div>
+
+<div class="old-price">₹2,49,999</div>
+
+</div>
+
+<button class="buy-btn">
+Buy Now
+</button>
+
+</div>
+
+</div>
+
+<div class="product-card">
+
+<div class="product-image">
+
+<img src="https://images.unsplash.com/photo-1603974372039-adc49044b6bd?q=80&w=1200&auto=format&fit=crop">
+
+<div class="sale-tag">
+PREMIUM
+</div>
+
+</div>
+
+<div class="product-content">
+
+<h3>Luxury Necklace</h3>
+
+<div class="price">
+
+<div class="new-price">₹2,39,999</div>
+
+<div class="old-price">₹3,99,999</div>
+
+</div>
+
+<button class="buy-btn">
+Buy Now
+</button>
+
+</div>
+
+</div>
+
+<div class="product-card">
+
+<div class="product-image">
+
+<img src="https://images.unsplash.com/photo-1617038260897-41a1f14a8ca0?q=80&w=1200&auto=format&fit=crop">
+
+<div class="sale-tag">
+LUXURY
+</div>
+
+</div>
+
+<div class="product-content">
+
+<h3>Bridal Collection</h3>
+
+<div class="price">
+
+<div class="new-price">₹5,99,999</div>
+
+<div class="old-price">₹8,99,999</div>
+
+</div>
+
+<button class="buy-btn">
+Buy Now
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section class="about">
+
+<img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?q=80&w=1200&auto=format&fit=crop">
+
+<div class="about-text">
+
+<h2>Elegant <span>Luxury</span> Experience</h2>
+
+<p>
+Aurum Luxe creates premium jewellery collections
+with timeless craftsmanship and luxury elegance.
+Designed for weddings, celebrations and modern fashion lovers.
+</p>
+
+<div class="stats">
+
+<div class="stat">
+<h3>15K+</h3>
+<p>Happy Customers</p>
+</div>
+
+<div class="stat">
+<h3>1200+</h3>
+<p>Luxury Products</p>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- TESTIMONIALS -->
+
+<h2 class="section-title">Customer Reviews</h2>
+
+<p class="section-sub">
+Trusted By Luxury Jewellery Buyers
+</p>
+
+<section class="testimonials">
+
+<div class="review">
+<h3>Priya Sharma</h3>
+<p>
+Absolutely stunning jewellery quality and premium experience.
+The diamond ring looked even better in real life.
+</p>
+</div>
+
+<div class="review">
+<h3>Ritika Verma</h3>
+<p>
+Elegant designs and luxury packaging.
+Perfect bridal jewellery collection.
+</p>
+</div>
+
+<div class="review">
+<h3>Neha Kapoor</h3>
+<p>
+One of the best luxury jewellery shopping experiences online.
+Highly recommended.
+</p>
+</div>
+
+</section>
+
+<!-- CTA -->
+
+<section class="cta">
+
+<h2>Grow Your Luxury Brand</h2>
+
+<p>
+Launch your jewellery business online with a premium
+luxury website designed to attract customers
+and increase trust in your brand.
+</p>
+
+<button class="btn gold-btn">
+Start Selling
+</button>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+<h2>AURUM LUXE</h2>
+
+<p>Delhi, India</p>
+
+<p>+91 98765 43210</p>
+
+<p>© 2026 Aurum Luxe. All Rights Reserved.</p>
+
+</footer>
+
+<!-- WHATSAPP -->
+
+<a href="#" class="whatsapp">
+☎
+</a>
+
+</body>
+</html>
